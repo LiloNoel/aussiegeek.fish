@@ -1,81 +1,83 @@
 # aussiegeek.fish
 
-Portage pour le shell [fish](https://fishshell.com) du thème [aussiegeek](https://github.com/ohmyzsh/ohmyzsh/blob/master/themes/aussiegeek.zsh-theme) d'[Oh My Zsh](https://github.com/ohmyzsh/ohmyzsh).
+A [fish shell](https://fishshell.com) port of the [aussiegeek](https://github.com/ohmyzsh/ohmyzsh/blob/master/themes/aussiegeek.zsh-theme) theme from [Oh My Zsh](https://github.com/ohmyzsh/ohmyzsh).
 
 ```
-[ 4:42PM ]  [ nox@pop-os:~/projets/demo(main✗) ]
+[ 4:42PM ]  [ nox@pop-os:~/projects/demo(main✗) ]
  $
 ```
 
-- crochets en **bleu gras** ;
-- heure et `utilisateur@machine:chemin` en rouge ;
-- branche git en **vert gras**, suivie de `✔` si le dépôt est propre ou `✗` s'il contient des modifications (fichiers non suivis compris).
+- brackets in **bold blue**;
+- time and `user@host:path` in red;
+- git branch in **bold green**, followed by `✔` when the repository is clean or `✗` when it has changes (untracked files included).
 
-## Prérequis
+## Requirements
 
-- fish 3.4 ou plus récent (pour `prompt_pwd --dir-length`)
-- git (facultatif, uniquement pour l'affichage de la branche)
+- fish 3.4 or later (for `prompt_pwd --dir-length`)
+- git (optional, only needed for the branch display)
 
 ## Installation
 
-Pensez d'abord à sauvegarder votre prompt actuel s'il existe :
+Back up your current prompt first, if you have one:
 
 ```fish
 test -f ~/.config/fish/functions/fish_prompt.fish
 and mv ~/.config/fish/functions/fish_prompt.fish ~/.config/fish/functions/fish_prompt.fish.bak
 ```
 
-### Avec Fisher
+### With Fisher
+
+[Fisher](https://github.com/jorgebucaran/fisher) is a plugin manager for fish. It downloads the repository from GitHub and copies its `functions/` into `~/.config/fish/`.
 
 ```fish
 fisher install LiloNoel/aussiegeek.fish
 ```
 
-### Avec curl
+### With curl
 
 ```fish
 curl -fsSL https://raw.githubusercontent.com/LiloNoel/aussiegeek.fish/main/functions/fish_prompt.fish \
     -o ~/.config/fish/functions/fish_prompt.fish
 ```
 
-### Manuellement
+### Manually
 
 ```fish
 git clone https://github.com/LiloNoel/aussiegeek.fish
 cp aussiegeek.fish/functions/fish_prompt.fish ~/.config/fish/functions/
 ```
 
-Le prompt est pris en compte dès le prochain affichage : fish charge automatiquement les fonctions de `~/.config/fish/functions/`.
+The prompt takes effect on the next redraw: fish autoloads functions from `~/.config/fish/functions/`.
 
-## Désinstallation
+## Uninstall
 
 ```fish
-fisher remove LiloNoel/aussiegeek.fish   # si installé avec Fisher
-rm ~/.config/fish/functions/fish_prompt.fish   # sinon
+fisher remove LiloNoel/aussiegeek.fish        # if installed with Fisher
+rm ~/.config/fish/functions/fish_prompt.fish  # otherwise
 ```
 
-Puis restaurez votre sauvegarde (`fish_prompt.fish.bak`) si vous en aviez une ; sans fichier, fish revient à son prompt par défaut.
+Then restore your backup (`fish_prompt.fish.bak`) if you made one; without any file, fish falls back to its default prompt.
 
-## Correspondance zsh → fish
+## zsh → fish mapping
 
-| Thème zsh | Équivalent fish |
+| zsh theme | fish equivalent |
 | --- | --- |
-| `%t` (heure 12 h) | `LC_TIME=C date '+%-I:%M%p'` (locale forcée pour afficher AM/PM même en français) |
+| `%t` (12-hour time) | `LC_TIME=C date '+%-I:%M%p'` (locale forced so AM/PM shows in every language) |
 | `%n@%m` | `$USER@(prompt_hostname)` |
-| `%~` | `prompt_pwd --dir-length=0` (chemin complet, `~` pour le dossier personnel) |
-| `git_prompt_info` | `fish_git_prompt '%s'` pour la branche, `git status --porcelain` pour l'état ✔/✗ |
+| `%~` | `prompt_pwd --dir-length=0` (full path, `~` for the home directory) |
+| `git_prompt_info` | `fish_git_prompt '%s'` for the branch, `git status --porcelain` for the ✔/✗ state |
 | `fg_bold[blue]`, `fg[red]`… | `set_color -o blue`, `set_color red`… |
 
-## Différences avec l'original
+## Differences from the original
 
-- `ruby_prompt_info` (version de Ruby, en jaune) n'est pas repris : cette fonction est propre à Oh My Zsh.
-- Le thème original n'a pas de `RPROMPT`, il n'y a donc pas de `fish_right_prompt`.
+- `ruby_prompt_info` (Ruby version, in yellow) is not ported: it is an Oh My Zsh helper.
+- The original theme has no `RPROMPT`, so there is no `fish_right_prompt`.
 
-## Crédits
+## Credits
 
-- Thème original **aussiegeek** par Alan Harper ([@aussiegeek](https://github.com/aussiegeek)), ajouté à Oh My Zsh en 2010 ([commit `0dbfeb9`](https://github.com/ohmyzsh/ohmyzsh/commit/0dbfeb9)).
-- [Oh My Zsh](https://github.com/ohmyzsh/ohmyzsh), © Robby Russell et contributeurs, sous licence MIT.
+- Original **aussiegeek** theme by Alan Harper ([@aussiegeek](https://github.com/aussiegeek)), added to Oh My Zsh in 2010 ([commit `0dbfeb9`](https://github.com/ohmyzsh/ohmyzsh/commit/0dbfeb9)).
+- [Oh My Zsh](https://github.com/ohmyzsh/ohmyzsh), © Robby Russell and contributors, MIT License.
 
-## Licence
+## License
 
-[MIT](LICENSE). Ce projet étant dérivé d'Oh My Zsh, la notice de copyright d'Oh My Zsh est conservée dans le fichier `LICENSE`, comme l'exige sa licence.
+[MIT](LICENSE). As this project is derived from Oh My Zsh, the Oh My Zsh copyright notice is kept in the `LICENSE` file, as its license requires.

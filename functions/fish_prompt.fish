@@ -1,13 +1,13 @@
-# aussiegeek pour fish : portage du thème Oh My Zsh "aussiegeek" d'Alan Harper
+# aussiegeek for fish: port of the Oh My Zsh "aussiegeek" theme by Alan Harper
 # https://github.com/ohmyzsh/ohmyzsh/blob/master/themes/aussiegeek.zsh-theme
-# Licence MIT, voir LICENSE
+# MIT License, see LICENSE
 function fish_prompt
     set -l blue (set_color -o blue)
     set -l red (set_color red)
     set -l green (set_color -o green)
     set -l normal (set_color normal)
 
-    # Équivalent de git_prompt_info : (branche✗) ou (branche✔)
+    # Equivalent of git_prompt_info: (branch✗) or (branch✔)
     set -l git
     set -l branch (fish_git_prompt '%s')
     if test -n "$branch"
